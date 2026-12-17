@@ -1,18 +1,18 @@
 // ============================================================
-// リンク・広告タグ差し替え設定
-// ASPのサイト審査が通ったら、ここに公式アフィリエイトリンクと
-// 忍者AdMax成人向けタグを入れるだけで全ページに反映されます。
-// 空文字の間は「準備中」表示になり、リンクは無効化されます。
+// リンク・広告タグ設定
+// DUGA（APEX）の公式アフィリエイトリンクと、忍者AdMax成人向け
+// 枠のタグを設定済み。FANZA・myfanSは審査完了後にここへ追加する
+// だけで全ページに反映されます。空文字のリンクは表示されません。
 // ============================================================
 window.SITE_CONFIG = {
   links: {
     fanza_sale: "",      // FANZA セールページへの公式アフィリエイトリンク
     fanza_ranking: "",   // FANZA ランキングへの公式アフィリエイトリンク
     fanza_monthly: "",   // FANZA 月額サービスへの公式アフィリエイトリンク
-    duga_sale: "",       // DUGA セールページへの公式アフィリエイトリンク
-    duga_ranking: "",    // DUGA ランキングへの公式アフィリエイトリンク
-    duga_monthly: "",    // DUGA 月額サービスへの公式アフィリエイトリンク
-    myfans: ""           // myfanS 公式アフィリエイトリンク（審査中）
+    duga_sale: "https://click.duga.jp/48919-01/ppv/campaign/sale/",
+    duga_ranking: "https://click.duga.jp/48919-01/ppv/ranking/",
+    duga_monthly: "https://click.duga.jp/48919-01/month/list/",
+    myfans: ""           // myfanS 公式アフィリエイトリンク
   },
-  admaxAdultTag: ""      // 忍者AdMax 成人向け枠のタグ（scriptタグ全文）
+  admaxAdultTag: '<script src="https://adm.shinobi.jp/s/33a8c1d9f8a1d2f1cddc83e6ba3b8b33"><\/script>'
 };

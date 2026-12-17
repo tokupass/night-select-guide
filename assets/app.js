@@ -28,6 +28,7 @@
       try { localStorage.setItem(KEY, "yes"); } catch (e) {}
       gate.remove();
       document.body.style.overflow = "";
+      document.dispatchEvent(new Event("age-verified"));
     });
   }
   if (!verified()) {
@@ -44,17 +45,37 @@
         el.setAttribute("rel", "sponsored nofollow noopener noreferrer");
         el.setAttribute("target", "_blank");
       } else {
-        el.classList.add("disabled");
-        el.setAttribute("aria-disabled", "true");
-        el.textContent = "準備中（審査完了後に公開）";
+        // リンク未設定の導線は表示しない
+        el.style.display = "none";
+        if (el.parentElement && el.parentElement.tagName === "TD") {
+          el.parentElement.appendChild(document.createTextNode("—"));
+        }
       }
     });
 
     // ---- 忍者AdMax成人向け枠 ----
-    document.querySelectorAll("[data-admax]").forEach(function (slot) {
-      if (cfg.admaxAdultTag) {
-        slot.innerHTML = '<span class="adlabel">広告</span>' + cfg.admaxAdultTag;
-      }
-    });
+    // document.write依存のタグでも表示できるようiframe srcdocで読み込む。
+    // 年齢確認が済むまでは広告を読み込まない。
+    var adsLoaded = false;
+    function loadAds() {
+      if (adsLoaded || !cfg.admaxAdultTag) return;
+      adsLoaded = true;
+      document.querySelectorAll("[data-admax]").forEach(function (slot) {
+        slot.innerHTML = '<span class="adlabel">広告</span>';
+        var frame = document.createElement("iframe");
+        frame.width = "320";
+        frame.height = "50";
+        frame.title = "広告";
+        frame.setAttribute("scrolling", "no");
+        frame.style.cssText = "border:0;max-width:100%;display:block;margin:0 auto";
+        frame.srcdoc =
+          '<!DOCTYPE html><html><head><meta charset="utf-8">' +
+          "<style>body{margin:0;padding:0;text-align:center;overflow:hidden}</style>" +
+          "</head><body>" + cfg.admaxAdultTag + "</body></html>";
+        slot.appendChild(frame);
+      });
+    }
+    if (verified()) loadAds();
+    else document.addEventListener("age-verified", loadAds);
   });
 })();
