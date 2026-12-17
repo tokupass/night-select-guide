@@ -172,11 +172,38 @@
       });
     }
 
-    /* 忍者AdMax（年齢確認が済むまで読み込まない） */
+    /* 広告（年齢確認が済むまで読み込まない） */
     var adsLoaded = false;
     function loadAds() {
-      if (adsLoaded || !cfg.admaxAdultTag) return;
+      if (adsLoaded) return;
       adsLoaded = true;
+      /* ExoClick 300x250（ページ上部寄りの1枠） */
+      if (cfg.exoclickZoneId) {
+        document.querySelectorAll("[data-exoclick]").forEach(function (slot) {
+          slot.innerHTML = '<span class="adlabel">広告</span>';
+          var ins = document.createElement("ins");
+          ins.className = "eas6a97888e10";
+          ins.setAttribute("data-zoneid", cfg.exoclickZoneId);
+          slot.appendChild(ins);
+          var s = document.createElement("script");
+          s.async = true;
+          s.type = "application/javascript";
+          s.src = "https://a.magsrv.com/ad-provider.js";
+          s.onload = function () {
+            (window.AdProvider = window.AdProvider || []).push({ serve: {} });
+          };
+          slot.appendChild(s);
+          /* 配信がなければ大きな空白を残さない */
+          setTimeout(function () {
+            if (ins.offsetHeight > 100 || ins.querySelector("iframe,img,a")) {
+              slot.classList.add("filled");
+            } else {
+              slot.classList.add("empty");
+            }
+          }, 5000);
+        });
+      }
+      if (!cfg.admaxAdultTag) return;
       document.querySelectorAll("[data-admax]").forEach(function (slot) {
         slot.innerHTML = '<span class="adlabel">広告</span>';
         var frame = document.createElement("iframe");

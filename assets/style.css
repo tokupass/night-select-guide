@@ -319,3 +319,9 @@ p,li{text-wrap:pretty}
 .ticker-track{text-shadow:none;color:var(--muted)}
 h2.sec::before{box-shadow:none}
 ul.plain li::before{text-shadow:none;color:var(--amber)}
+
+/* ExoClick 300x250 slot */
+.adslot.exoslot{height:auto;min-height:72px;padding:10px 0}
+.adslot.exoslot ins{display:block;width:300px;max-width:100%;margin:0 auto}
+.adslot.exoslot.filled{min-height:282px}
+.adslot.exoslot.empty{height:72px;min-height:72px;overflow:hidden}

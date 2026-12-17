@@ -1,7 +1,6 @@
 // ============================================================
 // リンク・広告タグ設定
-// DUGA（APEX）の公式アフィリエイトリンクと、忍者AdMax成人向け
-// 枠のタグを設定済み。FANZA・myfanSは審査完了後にここへ追加する
+// DUGA（APEX）の公式アフィリエイトリンクと、忍者AdMax成人向け枠とExoClick枠のタグを設定済み。FANZA・myfanSは審査完了後にここへ追加する
 // だけで全ページに反映されます。空文字のリンクは表示されません。
 // ============================================================
 window.SITE_CONFIG = {
@@ -14,5 +13,6 @@ window.SITE_CONFIG = {
     duga_monthly: "https://click.duga.jp/48919-01/month/list/",
     myfans: ""           // myfanS 公式アフィリエイトリンク
   },
-  admaxAdultTag: '<script src="https://adm.shinobi.jp/s/b464ab04415a2d0c4b945b6ca1324e18"><\/script>'
+  admaxAdultTag: '<script src="https://adm.shinobi.jp/s/b464ab04415a2d0c4b945b6ca1324e18"><\/script>',
+  exoclickZoneId: "6139386"  // ExoClick 300x250
 };
