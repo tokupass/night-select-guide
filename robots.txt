@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tokupass.github.io/night-select-guide/sitemap.xml

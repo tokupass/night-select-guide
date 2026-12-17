@@ -1,0 +1,49 @@
+:root{--bg:#14161c;--panel:#1e212b;--panel2:#262a36;--text:#eceef4;--muted:#a7adbd;--accent:#e8b34b;--accent2:#c94f6d;--line:#333949;--radius:14px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;line-height:1.7;-webkit-text-size-adjust:100%}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header.site{position:sticky;top:0;background:rgba(20,22,28,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:20}
+header.site .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.15rem;color:var(--text);letter-spacing:.02em}
+.logo span{color:var(--accent)}
+.badge18{display:inline-block;border:1px solid var(--accent2);color:#ff9db4;border-radius:999px;padding:1px 10px;font-size:.72rem;font-weight:700}
+nav.main{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav.main a{color:var(--muted);font-size:.88rem;padding:6px 10px;border-radius:8px}
+nav.main a:hover{color:var(--text);background:var(--panel2);text-decoration:none}
+.hero{padding:44px 0 28px;text-align:center}
+.hero h1{font-size:clamp(1.5rem,5vw,2.3rem);margin:.2em 0;line-height:1.35}
+.hero p{color:var(--muted);max-width:640px;margin:10px auto}
+.pr{display:inline-block;background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:0 8px;font-size:.72rem;font-weight:700}
+section{padding:22px 0}
+h2.sec{font-size:1.3rem;border-left:4px solid var(--accent);padding-left:10px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h3{margin:0 0 8px;font-size:1.05rem}
+.card p{color:var(--muted);font-size:.92rem;margin:0 0 14px}
+.tag{display:inline-block;background:var(--panel2);color:var(--accent);border-radius:999px;padding:1px 10px;font-size:.72rem;font-weight:700;margin-bottom:8px}
+.btn{display:inline-block;background:var(--accent);color:#1a1405;font-weight:800;border-radius:10px;padding:10px 18px;border:none;cursor:pointer;font-size:.95rem;transition:transform .08s,box-shadow .08s;box-shadow:0 3px 0 #9a7422}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #9a7422}
+.btn.disabled{background:#3a3f4f;color:#8b91a3;box-shadow:none;pointer-events:none}
+.btn.sub{background:var(--panel2);color:var(--text);box-shadow:0 3px 0 #11131a;border:1px solid var(--line)}
+table.cmp{width:100%;border-collapse:collapse;background:var(--panel);border-radius:var(--radius);overflow:hidden;font-size:.92rem}
+table.cmp th,table.cmp td{border-bottom:1px solid var(--line);padding:12px;text-align:left;vertical-align:top}
+table.cmp th{background:var(--panel2)}
+.adslot{border:1px dashed var(--line);border-radius:var(--radius);padding:18px;text-align:center;color:var(--muted);font-size:.85rem;background:var(--panel);margin:18px 0;min-height:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.adslot .adlabel{font-size:.68rem;letter-spacing:.15em;color:#7c8296}
+ul.plain{padding-left:1.2em;color:var(--muted)}
+ul.plain li{margin:.4em 0}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;color:var(--muted);font-size:.9rem}
+footer.site{border-top:1px solid var(--line);margin-top:36px;padding:26px 0 40px;color:var(--muted);font-size:.85rem}
+footer.site nav{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+footer.site a{color:var(--muted)}
+/* 年齢確認ゲート */
+#agegate{position:fixed;inset:0;background:rgba(10,11,15,.97);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
+#agegate .box{background:var(--panel);border:1px solid var(--line);border-radius:18px;max-width:440px;width:100%;padding:32px 26px;text-align:center}
+#agegate h2{margin:10px 0;font-size:1.35rem}
+#agegate p{color:var(--muted);font-size:.92rem}
+#agegate .actions{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+#agegate .exit{color:var(--muted);font-size:.88rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
