@@ -14,5 +14,5 @@ window.SITE_CONFIG = {
     duga_monthly: "https://click.duga.jp/48919-01/month/list/",
     myfans: ""           // myfanS 公式アフィリエイトリンク
   },
-  admaxAdultTag: '<script src="https://adm.shinobi.jp/s/33a8c1d9f8a1d2f1cddc83e6ba3b8b33"><\/script>'
+  admaxAdultTag: '<script src="https://adm.shinobi.jp/s/b464ab04415a2d0c4b945b6ca1324e18"><\/script>'
 };
