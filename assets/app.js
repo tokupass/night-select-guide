@@ -53,41 +53,17 @@
 
     /* ヘッダーの影＋上へ戻る */
     var header = document.querySelector("header.site");
-    var totop = document.createElement("button");
-    totop.id = "totop"; totop.type = "button";
-    totop.setAttribute("aria-label", "ページの上へ戻る");
-    totop.textContent = "↑";
-    document.body.appendChild(totop);
-    totop.addEventListener("click", function () {
-      window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
-    });
+    var totop = null;
     var ticking = false;
     window.addEventListener("scroll", function () {
       if (ticking) return; ticking = true;
       requestAnimationFrame(function () {
         var y = window.scrollY;
         if (header) header.classList.toggle("scrolled", y > 8);
-        totop.classList.toggle("show", y > 600);
+        
         ticking = false;
       });
     }, { passive: true });
-
-    /* スクロールで看板が点く */
-    var targets = document.querySelectorAll("section, .card, .note, details.faq");
-    if (reduced || !("IntersectionObserver" in window)) {
-      targets.forEach(function (el) { el.classList.add("in"); });
-    } else {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
-        });
-      }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
-      targets.forEach(function (el, i) {
-        el.classList.add("reveal");
-        el.style.transitionDelay = (i % 4) * 60 + "ms";
-        io.observe(el);
-      });
-    }
 
     /* アフィリエイトリンク差し替え（未設定は非表示） */
     document.querySelectorAll("[data-aff]").forEach(function (el) {
